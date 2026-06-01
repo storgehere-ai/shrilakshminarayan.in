@@ -1,0 +1,238 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  .wrap { padding: 1rem 0; }
+  .macro-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 1.5rem; }
+  .macro-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 0.85rem 1rem; text-align: center; }
+  .macro-label { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 4px; }
+  .macro-val { font-size: 22px; font-weight: 500; }
+  .macro-unit { font-size: 12px; color: var(--color-text-secondary); }
+  .macro-card.kcal .macro-val { color: #D85A30; }
+  .macro-card.protein .macro-val { color: #1D9E75; }
+  .macro-card.carbs .macro-val { color: #378ADD; }
+  .macro-card.fat .macro-val { color: #BA7517; }
+  .section-title { font-size: 12px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.06em; margin: 1.5rem 0 0.75rem; }
+  .meal { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); margin-bottom: 10px; overflow: hidden; }
+  .meal-header { display: flex; align-items: center; justify-content: space-between; padding: 0.85rem 1.1rem; cursor: pointer; user-select: none; }
+  .meal-left { display: flex; align-items: center; gap: 12px; }
+  .meal-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .meal-title { font-size: 15px; font-weight: 500; color: var(--color-text-primary); }
+  .meal-time { font-size: 12px; color: var(--color-text-secondary); margin-top: 1px; }
+  .meal-badges { display: flex; gap: 6px; align-items: center; }
+  .badge { font-size: 11px; padding: 3px 8px; border-radius: 20px; font-weight: 500; }
+  .badge-kcal { background: #FAECE7; color: #993C1D; }
+  .badge-protein { background: #E1F5EE; color: #0F6E56; }
+  .chevron { font-size: 13px; color: var(--color-text-secondary); transition: transform 0.2s; margin-left: 6px; }
+  .chevron.open { transform: rotate(180deg); }
+  .meal-body { display: none; border-top: 0.5px solid var(--color-border-tertiary); padding: 0.9rem 1.1rem; }
+  .meal-body.open { display: block; }
+  .food-row { display: flex; justify-content: space-between; align-items: baseline; padding: 5px 0; border-bottom: 0.5px solid var(--color-border-tertiary); font-size: 14px; }
+  .food-row:last-child { border-bottom: none; }
+  .food-name { color: var(--color-text-primary); }
+  .food-protein { color: #1D9E75; font-weight: 500; font-size: 12px; }
+  .food-detail { color: var(--color-text-secondary); font-size: 12px; text-align: right; }
+  .note { font-size: 12px; color: var(--color-text-secondary); margin-top: 8px; line-height: 1.5; }
+  .gym-banner { display: flex; align-items: center; gap: 12px; background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 0.85rem 1.1rem; margin-bottom: 10px; }
+  .gym-text { font-size: 13px; color: var(--color-text-secondary); line-height: 1.5; }
+  .gym-text strong { color: var(--color-text-primary); font-weight: 500; }
+  .tip { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--color-text-secondary); padding: 5px 0; }
+  .tip-dot { width: 5px; height: 5px; border-radius: 50%; background: #1D9E75; margin-top: 6px; flex-shrink: 0; }
+  .tip span { color: var(--color-text-primary); font-weight: 500; }
+  .replaced-tag { font-size: 11px; background: #E1F5EE; color: #0F6E56; padding: 2px 8px; border-radius: 20px; font-weight: 500; margin-left: 6px; }
+</style>
+
+<div class="wrap">
+  <h2 class="sr-only">Updated cutting diet plan — no eggs, no paneer — for 87kg gym at 8 PM</h2>
+
+  <div class="macro-grid">
+    <div class="macro-card kcal"><div class="macro-label">Daily calories</div><div class="macro-val">2050</div><div class="macro-unit">kcal</div></div>
+    <div class="macro-card protein"><div class="macro-label">Protein</div><div class="macro-val">165g</div><div class="macro-unit">~1.9g / kg</div></div>
+    <div class="macro-card carbs"><div class="macro-label">Carbs</div><div class="macro-val">185g</div><div class="macro-unit">moderate</div></div>
+    <div class="macro-card fat"><div class="macro-label">Fat</div><div class="macro-val">52g</div><div class="macro-unit">healthy fats</div></div>
+  </div>
+
+  <div class="gym-banner">
+    <div class="gym-text">
+      <strong>100% plant-based protein sources used.</strong> Soya chunks, sattu, dahi, plant protein powder, dal, peanuts and chana carry all your protein needs — no eggs or paneer needed.
+    </div>
+  </div>
+
+  <div class="section-title">Meal plan — tap to expand</div>
+
+  <div class="meal" id="m1">
+    <div class="meal-header" onclick="toggle('m1')">
+      <div class="meal-left">
+        <div class="meal-dot" style="background:#1D9E75"></div>
+        <div><div class="meal-title">Meal 1 — Wake-up</div><div class="meal-time">7:00 – 8:00 AM</div></div>
+      </div>
+      <div class="meal-badges">
+        <span class="badge badge-kcal">~420 kcal</span>
+        <span class="badge badge-protein">42g protein</span>
+        <span class="chevron" id="c1">▾</span>
+      </div>
+    </div>
+    <div class="meal-body" id="b1">
+      <div class="food-row"><span class="food-name">Protein oats (100g dry)</span><span class="food-detail">~380 kcal &nbsp;<span class="food-protein">24g</span></span></div>
+      <div class="food-row"><span class="food-name">Dahi / curd (200g low-fat)</span><span class="food-detail">~120 kcal &nbsp;<span class="food-protein">14g</span></span></div>
+      <div class="food-row"><span class="food-name">Banana (1 medium)</span><span class="food-detail">~90 kcal &nbsp;<span class="food-protein">1g</span></span></div>
+      <div class="note">Cook oats in water. Add banana on top. Have dahi on the side — this combo alone gives 39g protein at breakfast.</div>
+    </div>
+  </div>
+
+  <div class="meal" id="m2">
+    <div class="meal-header" onclick="toggle('m2')">
+      <div class="meal-left">
+        <div class="meal-dot" style="background:#378ADD"></div>
+        <div>
+          <div class="meal-title">Meal 2 — Mid-morning <span class="replaced-tag">updated</span></div>
+          <div class="meal-time">11:00 AM</div>
+        </div>
+      </div>
+      <div class="meal-badges">
+        <span class="badge badge-kcal">~290 kcal</span>
+        <span class="badge badge-protein">22g protein</span>
+        <span class="chevron" id="c2">▾</span>
+      </div>
+    </div>
+    <div class="meal-body" id="b2">
+      <div class="food-row"><span class="food-name">Sattu drink (50g sattu)</span><span class="food-detail">~185 kcal &nbsp;<span class="food-protein">10g</span></span></div>
+      <div class="food-row"><span class="food-name">Roasted chana (40g)</span><span class="food-detail">~150 kcal &nbsp;<span class="food-protein">8g</span></span></div>
+      <div class="food-row"><span class="food-name">Cucumber / carrot sticks</span><span class="food-detail">~30 kcal &nbsp;<span class="food-protein">1g</span></span></div>
+      <div class="note">Replaced eggs with roasted chana — crunchy, filling, cheap, and a solid protein + fibre source. Sattu + chana together is a great combo.</div>
+    </div>
+  </div>
+
+  <div class="meal" id="m3">
+    <div class="meal-header" onclick="toggle('m3')">
+      <div class="meal-left">
+        <div class="meal-dot" style="background:#BA7517"></div>
+        <div><div class="meal-title">Meal 3 — Lunch</div><div class="meal-time">1:30 – 2:00 PM</div></div>
+      </div>
+      <div class="meal-badges">
+        <span class="badge badge-kcal">~550 kcal</span>
+        <span class="badge badge-protein">44g protein</span>
+        <span class="chevron" id="c3">▾</span>
+      </div>
+    </div>
+    <div class="meal-body" id="b3">
+      <div class="food-row"><span class="food-name">Soya chunks curry (60g dry)</span><span class="food-detail">~250 kcal &nbsp;<span class="food-protein">30g</span></span></div>
+      <div class="food-row"><span class="food-name">Brown rice or 2 chapati</span><span class="food-detail">~240 kcal &nbsp;<span class="food-protein">5g</span></span></div>
+      <div class="food-row"><span class="food-name">Masoor / moong dal (1 bowl)</span><span class="food-detail">~120 kcal &nbsp;<span class="food-protein">9g</span></span></div>
+      <div class="food-row"><span class="food-name">Salad (onion, tomato, lemon)</span><span class="food-detail">~30 kcal &nbsp;<span class="food-protein">1g</span></span></div>
+      <div class="note">Soya + dal together = complete amino acid profile. This is your biggest meal and biggest protein hit of the day.</div>
+    </div>
+  </div>
+
+  <div class="meal" id="m4">
+    <div class="meal-header" onclick="toggle('m4')">
+      <div class="meal-left">
+        <div class="meal-dot" style="background:#7F77DD"></div>
+        <div>
+          <div class="meal-title">Meal 4 — Afternoon <span class="replaced-tag">updated</span></div>
+          <div class="meal-time">4:30 PM</div>
+        </div>
+      </div>
+      <div class="meal-badges">
+        <span class="badge badge-kcal">~220 kcal</span>
+        <span class="badge badge-protein">22g protein</span>
+        <span class="chevron" id="c4">▾</span>
+      </div>
+    </div>
+    <div class="meal-body" id="b4">
+      <div class="food-row"><span class="food-name">Dahi (200g low-fat)</span><span class="food-detail">~120 kcal &nbsp;<span class="food-protein">14g</span></span></div>
+      <div class="food-row"><span class="food-name">Peanut butter (15g)</span><span class="food-detail">~90 kcal &nbsp;<span class="food-protein">4g</span></span></div>
+      <div class="food-row"><span class="food-name">Plant protein (10g scoop)</span><span class="food-detail">~40 kcal &nbsp;<span class="food-protein">8g</span></span></div>
+      <div class="note">Replaced paneer with peanut butter + small protein hit. Mix plant protein into dahi like a thick pudding — tastes good and keeps hunger away before gym.</div>
+    </div>
+  </div>
+
+  <div class="meal" id="m5">
+    <div class="meal-header" onclick="toggle('m5')">
+      <div class="meal-left">
+        <div class="meal-dot" style="background:#D85A30"></div>
+        <div><div class="meal-title">Meal 5 — Pre-workout</div><div class="meal-time">6:30 PM (1.5 hr before gym)</div></div>
+      </div>
+      <div class="meal-badges">
+        <span class="badge badge-kcal">~270 kcal</span>
+        <span class="badge badge-protein">13g protein</span>
+        <span class="chevron" id="c5">▾</span>
+      </div>
+    </div>
+    <div class="meal-body" id="b5">
+      <div class="food-row"><span class="food-name">Banana (1–2)</span><span class="food-detail">~90–180 kcal &nbsp;<span class="food-protein">1–2g</span></span></div>
+      <div class="food-row"><span class="food-name">Sattu drink (30g)</span><span class="food-detail">~110 kcal &nbsp;<span class="food-protein">6g</span></span></div>
+      <div class="food-row"><span class="food-name">Handful peanuts (20g)</span><span class="food-detail">~115 kcal &nbsp;<span class="food-protein">5g</span></span></div>
+      <div class="note">Light, energising, easy to digest. Bananas give fast carbs for gym performance. Don't eat heavy before training.</div>
+    </div>
+  </div>
+
+  <div class="meal" id="m6">
+    <div class="meal-header" onclick="toggle('m6')">
+      <div class="meal-left">
+        <div class="meal-dot" style="background:#1D9E75"></div>
+        <div>
+          <div class="meal-title">Meal 6 — Post-workout <span class="replaced-tag">updated</span></div>
+          <div class="meal-time">9:30 – 10:00 PM</div>
+        </div>
+      </div>
+      <div class="meal-badges">
+        <span class="badge badge-kcal">~300 kcal</span>
+        <span class="badge badge-protein">36g protein</span>
+        <span class="chevron" id="c6">▾</span>
+      </div>
+    </div>
+    <div class="meal-body" id="b6">
+      <div class="food-row"><span class="food-name">Plant protein shake (30g)</span><span class="food-detail">~120 kcal &nbsp;<span class="food-protein">24g</span></span></div>
+      <div class="food-row"><span class="food-name">Soya chunks (30g dry, boiled)</span><span class="food-detail">~105 kcal &nbsp;<span class="food-protein">15g</span></span></div>
+      <div class="food-row"><span class="food-name">Dahi (100g)</span><span class="food-detail">~60 kcal &nbsp;<span class="food-protein">7g</span></span></div>
+      <div class="note">Replaced paneer and eggs with soya + shake + dahi. Soya at night digests slowly — great for overnight muscle repair. Have dahi last as it has casein protein.</div>
+    </div>
+  </div>
+
+  <div class="section-title">Daily protein sources — all plant-based</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:1.5rem;">
+    <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:0.75rem 1rem;">
+      <div style="font-size:13px;font-weight:500;color:var(--color-text-primary);">Soya chunks</div>
+      <div style="font-size:12px;color:var(--color-text-secondary);margin-top:3px;">52g protein / 100g dry</div>
+    </div>
+    <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:0.75rem 1rem;">
+      <div style="font-size:13px;font-weight:500;color:var(--color-text-primary);">Protein oats</div>
+      <div style="font-size:12px;color:var(--color-text-secondary);margin-top:3px;">24g protein / 100g</div>
+    </div>
+    <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:0.75rem 1rem;">
+      <div style="font-size:13px;font-weight:500;color:var(--color-text-primary);">Sattu</div>
+      <div style="font-size:12px;color:var(--color-text-secondary);margin-top:3px;">20g protein / 100g</div>
+    </div>
+    <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:0.75rem 1rem;">
+      <div style="font-size:13px;font-weight:500;color:var(--color-text-primary);">Plant protein</div>
+      <div style="font-size:12px;color:var(--color-text-secondary);margin-top:3px;">~80g protein / 100g</div>
+    </div>
+    <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:0.75rem 1rem;">
+      <div style="font-size:13px;font-weight:500;color:var(--color-text-primary);">Dahi</div>
+      <div style="font-size:12px;color:var(--color-text-secondary);margin-top:3px;">7g protein / 100g</div>
+    </div>
+    <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:0.75rem 1rem;">
+      <div style="font-size:13px;font-weight:500;color:var(--color-text-primary);">Masoor dal</div>
+      <div style="font-size:12px;color:var(--color-text-secondary);margin-top:3px;">24g protein / 100g dry</div>
+    </div>
+  </div>
+
+  <div class="section-title">Tips</div>
+  <div>
+    <div class="tip"><div class="tip-dot"></div><div><span>Soya is your main protein anchor.</span> Use it at lunch AND dinner/post-workout every single day.</div></div>
+    <div class="tip"><div class="tip-dot"></div><div><span>Dahi spread across 3 meals</span> adds up to 35g+ protein passively — don't skip it.</div></div>
+    <div class="tip"><div class="tip-dot"></div><div><span>Peanuts and peanut butter</span> are cheap healthy fat + protein fillers — great for snacking.</div></div>
+    <div class="tip"><div class="tip-dot"></div><div><span>Water:</span> 3.5–4L daily. More when training at night.</div></div>
+  </div>
+</div>
+
+<script>
+function toggle(id) {
+  var n = id.slice(1);
+  var body = document.getElementById('b' + n);
+  var chev = document.getElementById('c' + n);
+  var isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  chev.classList.toggle('open', !isOpen);
+}
+</script>
